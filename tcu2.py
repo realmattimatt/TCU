@@ -91,12 +91,19 @@ class PatientManagement:
             else:
                 break
 
+        gender_map = {
+            "m": "Male",
+            "male": "Male",
+            "f": "Female",
+            "female": "Female",
+        }
+
         while True:
-            gender = input("Gender at Birth (Male/Female): ").title()
-            if gender in ["Male", "Female"]:
+            raw_gender = input("Gender at Birth (M/F or Male/Female): ").strip().lower()
+            if raw_gender in gender_map:
+                gender = gender_map[raw_gender]
                 break
-            else:
-                print("Invalid gender. Please enter either 'Male' or 'Female'.")
+            print("Invalid input. Please enter M, F, Male, or Female.")
 
         return last_name, first_name, age, gender
 
