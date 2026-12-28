@@ -109,8 +109,11 @@ class PatientManagement:
 
 
     def get_patient_id(self):
-        id = random.randrange(1000, 10000)
-        return id
+        existing_ids = {pid for pid, _ in self.patient_id_list}
+        while True:
+            new_id = random.randrange(1000, 10000)
+            if new_id not in existing_ids:
+                return new_id
 
 
     def add_patient(self, patient_id, patient_info):
