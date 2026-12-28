@@ -15,19 +15,14 @@ class PatientManagement:
             if choice == "a":
                 patient_id = self.get_patient_id()
                 patient_info = self.get_patient_info()
-
-                while patient_id in self.patient_id_list:
-                    patient_id = self.get_patient_id()
-
                 self.add_patient(patient_id, patient_info)
-
                 x = (patient_id,) + patient_info
                 print("Patient added:", x)
 
             elif choice == 'c':
                 password = input("Enter the staff password: ")
                 if password == self.staff_password:
-                    message_index = int(input("Enter the index of the message to mark as completed: "))
+                    message_index = self.get_int_input("Enter the index of the message to mark as completed: ")
                     if message_index >= 0 and message_index < len(self.patient_message):
                         self.patient_message[message_index] = (*self.patient_message[message_index][:2], True)
                         print("Message marked as completed.")
@@ -37,7 +32,7 @@ class PatientManagement:
                     print("Incorrect password. Access denied.")
 
             elif choice == 'm':
-                patient_id = int(input("Enter the patient ID to send a message: "))
+                patient_id = self.get_int_input("Enter the patient ID to send a message: ")
                 if self.validate_patient_id(patient_id):
                     message = input("What is your message to the staff? ")
                     self.send_message(patient_id, message, False)
@@ -49,7 +44,7 @@ class PatientManagement:
                 self.display_patients()
 
             elif choice == 'r':
-                patient_id = int(input("Enter the patient ID to remove: "))
+                patient_id = self.get_int_input("Enter the patient ID to remove: ")
                 if self.remove_patient(patient_id):
                     print("Patient removed successfully.")
                 else:
@@ -84,12 +79,8 @@ class PatientManagement:
             if not age_input.isdigit():
                 print("Invalid age. Please enter a valid integer.")
                 continue
-
             age = int(age_input)
-            if age < 0:
-                print("Invalid age. Age must be a positive number.")
-            else:
-                break
+            break
 
         gender_map = {
             "m": "Male",
@@ -116,6 +107,14 @@ class PatientManagement:
                 return new_id
 
 
+    def get_int_input(self, prompt):
+        while True:
+            raw_value = input(prompt).strip()
+            if raw_value.isdigit():
+                return int(raw_value)
+            print("Invalid input. Please enter numbers only.")
+            
+    
     def add_patient(self, patient_id, patient_info):
         self.patient_id_list.append((patient_id, patient_info))
 

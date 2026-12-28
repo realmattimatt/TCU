@@ -5,7 +5,7 @@
   - [**The prototype involves:**](#the-prototype-involves)
 - [**Features \& Commands**](#features--commands)
   - [**Available Commands:**](#available-commands)
-  - [**Planned Updates**](#planned-updates)
+  - [**Future Roadmap (What Could Be Next)**](#future-roadmap-what-could-be-next)
 - [**Summary**](#summary)
 - [**Technologies / Dependencies Needed and Used**](#technologies--dependencies-needed-and-used)
 - [**How to Run the Application**](#how-to-run-the-application)
@@ -40,11 +40,14 @@ The primary objective of this project is to build a command-line communication p
 - `r` — **Remove Patient**: Remove a patient record by Patient ID.
 - `q` — **Quit**: Exit the application.
 
-### **Planned Updates**
-- Fix the duplicate ID check and add `ValueError` handling on numeric inputs.
-- Add SQLite database persistence so patient records and messages save across sessions.
-- Separate urgent clinical requests (e.g., pain management) from comfort requests (e.g., water or lighting).
-- Expand the CLI logic into a web or mobile bedside interface.
+### **Future Roadmap (What Could Be Next)**
+While this repository demonstrates the core command-line workflow, the next phase of development focuses on turning the prototype into a full-stack web application:
+- **SQL Database Persistence (SQLite / PostgreSQL):** Replace in-memory lists with relational tables for patients, staff accounts, and care requests so records persist across sessions and shift changes.
+- **Staff Accounts & Role-Based Authentication:** Replace the shared demo password with individual employee accounts, hashed passwords, and role-based permissions.
+- **Request Audit Logs & Live Wait-Time Tracking:** Log exact submission and completion timestamps in the database and display live elapsed wait times (to the second) on the staff dashboard.
+- **Request Triage (Clinical vs. Comfort):** Separate urgent clinical needs (e.g., pain management, mobility assistance) from routine comfort requests (e.g., water, room temperature) for faster prioritization.
+- **Web Front End (HTML, CSS & JavaScript):** Build an accessible, large-button bedside interface for patients and a live-updating queue dashboard for staff communicating with a Python backend API.
+
 
 ## **Summary**
 This prototype demonstrates a practical workflow for logging, tracking, and resolving patient care requests in a Transitional Care Unit. While the current command-line version validates the core patient-staff workflow, **further development is planned** to add persistent SQLite storage, request prioritization, and a bedside web interface.
